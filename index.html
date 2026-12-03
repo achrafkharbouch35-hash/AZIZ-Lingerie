@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="SI AZIZ COLLECTION - اكتشفي تشكيلتنا واطلبي بسهولة مع التوصيل المجاني والأداء عند الاستلام.">
-
+<meta name="description" content="SI AZIZ COLLECTION - قميص نوم أنيق، توصيل مجاني والأداء عند الاستلام">
 <title>SI AZIZ COLLECTION | سي عزيز</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +17,6 @@
   --light-pink:#fff0f5;
   --ink:#281b35;
   --muted:#817587;
-  --white:#fff;
   --shadow:0 15px 45px rgba(70,30,100,.10);
 }
 
@@ -190,6 +187,7 @@ button,input,textarea {
   display:block;
   background:#fff8fb;
   border-radius:15px;
+  cursor:zoom-in;
 }
 
 .gallery-caption {
@@ -373,8 +371,6 @@ button,input,textarea {
   margin-top:14px;
 }
 
-/* PRODUCT BADGE */
-
 .product-note {
   padding:25px;
   border-radius:20px;
@@ -543,7 +539,94 @@ footer p {
   transform:scale(1.1);
 }
 
-/* ANIMATION */
+/* LIGHTBOX / IMAGE ZOOM */
+
+.lightbox {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(15,8,22,.96);
+  align-items:center;
+  justify-content:center;
+  padding:60px 65px;
+}
+
+.lightbox.active {
+  display:flex;
+  animation:zoomFade .25s ease;
+}
+
+.lightbox img {
+  max-width:100%;
+  max-height:85vh;
+  object-fit:contain;
+  border-radius:12px;
+  cursor:zoom-in;
+  transition:transform .25s ease;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+.lightbox img.zoomed {
+  transform:scale(1.7);
+  cursor:zoom-out;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position:absolute;
+  border:0;
+  color:white;
+  background:rgba(255,255,255,.16);
+  cursor:pointer;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  transition:.2s;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  background:var(--pink);
+}
+
+.lightbox-close {
+  top:20px;
+  right:22px;
+  width:45px;
+  height:45px;
+  font-size:28px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:48px;
+  font-size:30px;
+}
+
+.lightbox-prev {
+  left:18px;
+}
+
+.lightbox-next {
+  right:18px;
+}
+
+.lightbox-counter {
+  position:absolute;
+  bottom:20px;
+  color:white;
+  font-size:14px;
+  direction:ltr;
+}
+
+/* ANIMATIONS */
 
 @keyframes fadeUp {
   from {
@@ -554,6 +637,11 @@ footer p {
     opacity:1;
     transform:translateY(0);
   }
+}
+
+@keyframes zoomFade {
+  from {opacity:0}
+  to {opacity:1}
 }
 
 /* TABLET */
@@ -576,7 +664,6 @@ footer p {
   .benefits {
     grid-template-columns:1fr 1fr;
   }
-
 }
 
 /* MOBILE */
@@ -714,6 +801,26 @@ footer p {
     left:15px;
   }
 
+  .lightbox {
+    padding:55px 12px;
+  }
+
+  .lightbox img {
+    max-height:75vh;
+  }
+
+  .lightbox-prev {
+    left:8px;
+  }
+
+  .lightbox-next {
+    right:8px;
+  }
+
+  .lightbox-close {
+    top:12px;
+    right:12px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -752,18 +859,14 @@ footer p {
 
 <main>
 
-<!-- 1. ALL PRODUCT PHOTOS FIRST -->
+<!-- 1. PRODUCT PHOTOS FIRST -->
 
 <section class="gallery-section">
 
   <div class="section-head">
     <span class="section-kicker">✦ SI AZIZ COLLECTION ✦</span>
-
     <h2>اكتشفي منتجنا الجديد ❤️</h2>
-
-    <p>
-      شاهدي جميع الصور والتفاصيل من زوايا مختلفة.
-    </p>
+    <p>اضغطي على أي صورة لمشاهدتها بحجم كبير والتعرف على جميع التفاصيل.</p>
   </div>
 
   <div class="gallery-wrap">
@@ -821,15 +924,11 @@ footer p {
 
   <div class="product-note">
     <strong>✨ تشكيلة سي عزيز ✨</strong>
-
     <p>
       اختاري الأناقة والراحة مع تشكيلتنا المميزة.
       منتج بتصميم أنيق وتفاصيل جميلة.
     </p>
-
-    <p style="font-size:35px;margin-top:15px">
-      ❤️
-    </p>
+    <p style="font-size:35px;margin-top:15px">❤️</p>
   </div>
 
   <div class="hero-info">
@@ -893,25 +992,19 @@ footer p {
   <article class="benefit">
     <div class="benefit-icon">🚚</div>
     <h3>توصيل مجاني</h3>
-    <p>
-      التوصيل إلى باب المنزل بدون مصاريف إضافية.
-    </p>
+    <p>التوصيل إلى باب المنزل بدون مصاريف إضافية.</p>
   </article>
 
   <article class="benefit">
     <div class="benefit-icon">💵</div>
     <h3>الأداء عند الاستلام</h3>
-    <p>
-      تؤدين ثمن الطلبية عند وصولها إليك.
-    </p>
+    <p>تؤدين ثمن الطلبية عند وصولها إليك.</p>
   </article>
 
   <article class="benefit">
     <div class="benefit-icon">📞</div>
     <h3>تأكيد الطلب</h3>
-    <p>
-      سنتواصل معك هاتفياً لتأكيد معلومات الطلب.
-    </p>
+    <p>سنتواصل معك هاتفياً لتأكيد معلومات الطلب.</p>
   </article>
 
 </section>
@@ -923,15 +1016,9 @@ footer p {
   <div class="order-box">
 
     <div class="section-head">
-
       <span class="section-kicker">✦ SI AZIZ COLLECTION ✦</span>
-
       <h2>أكملي طلبك الآن ❤️</h2>
-
-      <p>
-        املئي المعلومات التالية لإرسال طلبك عبر واتساب.
-      </p>
-
+      <p>املئي المعلومات التالية لإرسال طلبك عبر واتساب.</p>
     </div>
 
     <form class="order-form" id="orderForm">
@@ -993,17 +1080,9 @@ footer p {
 <!-- FOOTER -->
 
 <footer>
-
   <strong>SI AZIZ COLLECTION</strong>
-
-  <p>
-    الأناقة تبدأ من اختيارك ❤️
-  </p>
-
-  <p>
-    © 2026 جميع الحقوق محفوظة
-  </p>
-
+  <p>الأناقة تبدأ من اختيارك ❤️</p>
+  <p>© 2026 جميع الحقوق محفوظة</p>
 </footer>
 
 <!-- FLOATING WHATSAPP -->
@@ -1019,15 +1098,33 @@ footer p {
   ✆
 </a>
 
+<!-- IMAGE ZOOM LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+
+  <button class="lightbox-close" id="lightboxClose"
+    type="button" aria-label="إغلاق">×</button>
+
+  <button class="lightbox-prev" id="lightboxPrev"
+    type="button" aria-label="الصورة السابقة">‹</button>
+
+  <img id="lightboxImage" src="" alt="صورة المنتج مكبرة">
+
+  <button class="lightbox-next" id="lightboxNext"
+    type="button" aria-label="الصورة التالية">›</button>
+
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+
+</div>
+
 <script>
 
-// رقم واتساب المتجر
-// المغرب: 212 + رقم الهاتف بدون الصفر الأول
+/* WHATSAPP SETTINGS */
 
 const SHOP_WHATSAPP = "212693270710";
 
 
-// ORDER FORM
+/* ORDER FORM */
 
 const form = document.getElementById("orderForm");
 
@@ -1052,21 +1149,13 @@ form.addEventListener("submit", function(event) {
   const message = [
 
     "السلام عليكم، أريد تأكيد طلبي من SI AZIZ COLLECTION ❤️",
-
     "المنتج: قميص نوم أحمر بالدانتيل",
-
     "الثمن: 149 درهم",
-
     "الاسم الكامل: " + name,
-
     "رقم الهاتف: " + phone,
-
     "المدينة: " + city,
-
     "العنوان: " + address,
-
     "ملاحظة: " + (note || "لا توجد"),
-
     "التوصيل مجاني والأداء عند الاستلام."
 
   ].join("\n");
@@ -1082,7 +1171,7 @@ form.addEventListener("submit", function(event) {
 });
 
 
-// GALLERY SLIDER
+/* GALLERY SLIDER */
 
 const track = document.getElementById("galleryTrack");
 
@@ -1094,9 +1183,12 @@ const nextBtn = document.getElementById("nextBtn");
 
 
 function getCards() {
-
   return [...track.querySelectorAll(".gallery-card")];
+}
 
+
+function getGalleryImages() {
+  return [...document.querySelectorAll(".gallery-card img")];
 }
 
 
@@ -1107,56 +1199,11 @@ getCards().forEach(card => {
   const img = card.querySelector("img");
 
   img.addEventListener("error", function() {
-
     card.remove();
-
     refreshDots();
-
   });
 
 });
-
-
-function refreshDots() {
-
-  const cards = getCards();
-
-  dotsBox.innerHTML = "";
-
-  cards.forEach((card,index) => {
-
-    const dot = document.createElement("button");
-
-    dot.type = "button";
-
-    dot.className = "dot";
-
-    dot.setAttribute(
-      "aria-label",
-      "عرض الصورة " + (index + 1)
-    );
-
-    dot.addEventListener("click", function() {
-
-      card.scrollIntoView({
-
-        behavior:"smooth",
-
-        block:"nearest",
-
-        inline:"center"
-
-      });
-
-    });
-
-    dotsBox.appendChild(dot);
-
-  });
-
-  updateDots();
-
-}
 
 
 function getCurrentIndex() {
@@ -1170,23 +1217,19 @@ function getCurrentIndex() {
     track.clientWidth / 2;
 
   let current = 0;
-
   let minDistance = Infinity;
 
   cards.forEach((card,index) => {
 
     const rect = card.getBoundingClientRect();
 
-    const cardCenter = rect.left + rect.width / 2;
-
-    const distance = Math.abs(center - cardCenter);
+    const distance = Math.abs(
+      center - (rect.left + rect.width / 2)
+    );
 
     if (distance < minDistance) {
-
       minDistance = distance;
-
       current = index;
-
     }
 
   });
@@ -1202,12 +1245,46 @@ function updateDots() {
 
   [...dotsBox.children].forEach((dot,index) => {
 
-    dot.classList.toggle(
-      "active",
-      index === current
-    );
+    dot.classList.toggle("active",index === current);
 
   });
+
+}
+
+
+function refreshDots() {
+
+  const cards = getCards();
+
+  dotsBox.innerHTML = "";
+
+  cards.forEach((card,index) => {
+
+    const dot = document.createElement("button");
+
+    dot.type = "button";
+    dot.className = "dot";
+
+    dot.setAttribute(
+      "aria-label",
+      "عرض الصورة " + (index + 1)
+    );
+
+    dot.addEventListener("click", function() {
+
+      card.scrollIntoView({
+        behavior:"smooth",
+        block:"nearest",
+        inline:"center"
+      });
+
+    });
+
+    dotsBox.appendChild(dot);
+
+  });
+
+  updateDots();
 
 }
 
@@ -1222,45 +1299,203 @@ function moveSlide(direction) {
 
   const next = Math.max(
     0,
-    Math.min(cards.length - 1, current + direction)
+    Math.min(cards.length - 1,current + direction)
   );
 
   cards[next].scrollIntoView({
-
     behavior:"smooth",
-
     block:"nearest",
-
     inline:"center"
-
   });
 
 }
 
 
-prevBtn.addEventListener("click", function() {
+prevBtn.addEventListener("click", () => moveSlide(-1));
 
-  moveSlide(-1);
+nextBtn.addEventListener("click", () => moveSlide(1));
 
-});
+track.addEventListener("scroll",updateDots,{passive:true});
 
-
-nextBtn.addEventListener("click", function() {
-
-  moveSlide(1);
-
-});
-
-
-track.addEventListener("scroll", updateDots, {
-  passive:true
-});
-
-
-window.addEventListener("resize", updateDots);
-
+window.addEventListener("resize",updateDots);
 
 refreshDots();
+
+
+/* IMAGE ZOOM LIGHTBOX */
+
+const lightbox = document.getElementById("lightbox");
+
+const lightboxImage = document.getElementById("lightboxImage");
+
+const lightboxClose = document.getElementById("lightboxClose");
+
+const lightboxPrev = document.getElementById("lightboxPrev");
+
+const lightboxNext = document.getElementById("lightboxNext");
+
+const lightboxCounter = document.getElementById("lightboxCounter");
+
+let currentImageIndex = 0;
+
+
+function openLightbox(index) {
+
+  const images = getGalleryImages();
+
+  if (!images.length) return;
+
+  currentImageIndex = index;
+
+  showLightboxImage();
+
+  lightbox.classList.add("active");
+
+  document.body.style.overflow = "hidden";
+
+}
+
+
+function showLightboxImage() {
+
+  const images = getGalleryImages();
+
+  if (!images.length) return;
+
+  currentImageIndex =
+    (currentImageIndex + images.length) % images.length;
+
+  lightboxImage.src = images[currentImageIndex].src;
+
+  lightboxImage.alt = images[currentImageIndex].alt;
+
+  lightboxImage.classList.remove("zoomed");
+
+  lightboxCounter.textContent =
+    (currentImageIndex + 1) + " / " + images.length;
+
+}
+
+
+function closeLightbox() {
+
+  lightbox.classList.remove("active");
+
+  document.body.style.overflow = "";
+
+  lightboxImage.classList.remove("zoomed");
+
+}
+
+
+function changeLightboxImage(direction) {
+
+  currentImageIndex += direction;
+
+  showLightboxImage();
+
+}
+
+
+// Click on each gallery image
+
+function activateImageZoom() {
+
+  getGalleryImages().forEach((img,index) => {
+
+    img.addEventListener("click", () => {
+      openLightbox(index);
+    });
+
+  });
+
+}
+
+activateImageZoom();
+
+
+// Previous and next
+
+lightboxPrev.addEventListener("click", () => {
+  changeLightboxImage(-1);
+});
+
+lightboxNext.addEventListener("click", () => {
+  changeLightboxImage(1);
+});
+
+
+// Close button
+
+lightboxClose.addEventListener("click",closeLightbox);
+
+
+// Click outside the image
+
+lightbox.addEventListener("click",event => {
+
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+
+});
+
+
+// Click image to zoom in and out
+
+lightboxImage.addEventListener("click",() => {
+
+  lightboxImage.classList.toggle("zoomed");
+
+});
+
+
+// Keyboard navigation
+
+document.addEventListener("keydown",event => {
+
+  if (!lightbox.classList.contains("active")) return;
+
+  if (event.key === "Escape") {
+    closeLightbox();
+  }
+
+  if (event.key === "ArrowRight") {
+    changeLightboxImage(1);
+  }
+
+  if (event.key === "ArrowLeft") {
+    changeLightboxImage(-1);
+  }
+
+});
+
+
+// Swipe on mobile
+
+let touchStartX = 0;
+
+lightbox.addEventListener("touchstart",event => {
+
+  touchStartX = event.changedTouches[0].screenX;
+
+},{passive:true});
+
+
+lightbox.addEventListener("touchend",event => {
+
+  const difference =
+    event.changedTouches[0].screenX - touchStartX;
+
+  if (Math.abs(difference) > 60) {
+
+    changeLightboxImage(
+      difference > 0 ? -1 : 1
+    );
+
+  }
+
+},{passive:true});
 
 </script>
 
