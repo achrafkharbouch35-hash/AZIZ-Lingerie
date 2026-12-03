@@ -1,29 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="قميص نوم أحمر بالدانتيل بسعر 149 درهم، توصيل مجاني وأداء عند الاستلام">
-<title>AZIZ COLLECTION | عزيز</title>
+
+<meta name="description" content="SI AZIZ COLLECTION - اكتشفي تشكيلتنا واطلبي بسهولة مع التوصيل المجاني والأداء عند الاستلام.">
+
+<title>SI AZIZ COLLECTION | سي عزيز</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --purple:#7138d5;
-  --pink:#ff5686;
-  --cyan:#24c9c1;
-  --yellow:#ffcf45;
-  --ink:#251d32;
-  --muted:#766d82;
-  --shadow:0 18px 50px rgba(63,35,105,.12);
+  --pink:#ed3979;
+  --light-pink:#fff0f5;
+  --ink:#281b35;
+  --muted:#817587;
+  --white:#fff;
+  --shadow:0 15px 45px rgba(70,30,100,.10);
 }
 
 * {
   box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 html {
@@ -31,580 +34,46 @@ html {
 }
 
 body {
-  margin:0;
+  font-family:"Cairo",sans-serif;
   color:var(--ink);
   background:#fff;
-  font-family:"Cairo",Arial,sans-serif;
 }
 
 a {
-  color:inherit;
   text-decoration:none;
+  color:inherit;
 }
 
-/* الشعار والقائمة */
+button,input,textarea {
+  font-family:inherit;
+}
+
+/* HEADER */
+
 .topbar {
-  height:76px;
-  padding:0 5%;
+  position:sticky;
+  top:0;
+  z-index:100;
+  height:82px;
+  padding:0 6%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid #eee8f7;
-  background:rgba(255,255,255,.95);
-  position:sticky;
-  top:0;
-  z-index:20;
-  backdrop-filter:blur(12px);
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid #f4eaf1;
+  backdrop-filter:blur(15px);
+  box-shadow:0 3px 18px rgba(50,20,70,.04);
 }
 
 .brand {
   display:flex;
   align-items:center;
-  gap:10px;
-}
-
-.brand-mark {
-  width:42px;
-  height:42px;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  color:white;
-  font-family:"DM Sans",sans-serif;
-  font-weight:900;
-  font-size:17px;
-  background:linear-gradient(135deg,var(--purple),var(--pink));
-  box-shadow:0 7px 18px #7138d544;
-}
-
-.brand-copy {
-  display:flex;
-  flex-direction:column;
-  line-height:1.05;
-}
-
-.brand-copy strong {
-  font:900 17px "DM Sans",sans-serif;
-  letter-spacing:1px;
-}
-
-.brand-copy small {
-  font:700 9px "DM Sans",sans-serif;
-  letter-spacing:2.4px;
-  color:var(--purple);
-  margin-top:5px;
-}
-
-.nav-cta {
-  background:var(--purple);
-  color:#fff;
-  padding:10px 20px;
-  border-radius:999px;
-  font-weight:800;
-  font-size:14px;
-  transition:.2s;
-}
-
-.nav-cta:hover,
-.main-cta:hover {
-  transform:translateY(-2px);
-  filter:brightness(1.06);
-}
-
-/* الواجهة الرئيسية */
-.hero {
-  max-width:1180px;
-  margin:48px auto 70px;
-  padding:0 24px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:58px;
-  align-items:center;
-}
-
-.hero-photo {
-  border-radius:30px;
-  background:linear-gradient(145deg,#fff0f5,#f1eaff);
-  padding:14px;
-  box-shadow:var(--shadow);
-  overflow:hidden;
-}
-
-.hero-photo img {
-  display:block;
-  width:100%;
-  max-height:650px;
-  object-fit:contain;
-  border-radius:20px;
-  background:#fff;
-}
-
-.eyebrow {
-  display:inline-flex;
-  color:var(--purple);
-  background:#f1eaff;
-  border-radius:999px;
-  padding:7px 14px;
-  font-size:12px;
-  font-weight:900;
-}
-
-h1 {
-  font-size:clamp(32px,5vw,55px);
-  line-height:1.4;
-  margin:18px 0 12px;
-  color:#321b58;
-}
-
-.intro {
-  font-size:16px;
-  line-height:2;
-  color:var(--muted);
-}
-
-.price-line {
-  display:flex;
-  align-items:baseline;
   gap:12px;
-  margin:22px 0 5px;
-}
-
-.price {
-  font:900 42px "DM Sans",sans-serif;
-  color:var(--pink);
-}
-
-.price-note {
-  font-size:13px;
-  color:var(--muted);
-}
-
-/* معلومات المنتج */
-.features {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin:24px 0;
-}
-
-.feature {
-  display:flex;
-  align-items:center;
-  gap:9px;
-  padding:13px 14px;
-  border:1px solid #f0e9fa;
-  border-radius:15px;
-  background:#fff;
-  font-size:13px;
-  font-weight:800;
-}
-
-.feature-icon {
-  width:28px;
-  height:28px;
-  display:grid;
-  place-items:center;
-  flex:none;
-  border-radius:9px;
-  background:#f1eaff;
-  color:var(--purple);
-}
-
-.main-cta {
-  display:block;
-  text-align:center;
-  background:linear-gradient(100deg,var(--purple),var(--pink));
-  color:#fff;
-  padding:16px 20px;
-  border-radius:15px;
-  font-weight:900;
-  font-size:17px;
-  box-shadow:0 12px 25px #7138d533;
-  transition:.2s;
-  border:0;
-  cursor:pointer;
-  font-family:inherit;
-}
-
-.trust {
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  margin-top:11px;
-}
-
-/* معرض الصور */
-.gallery-section {
-  padding:66px 22px 74px;
-  background:linear-gradient(180deg,#faf7ff,#fff);
-}
-
-.section-head {
-  text-align:center;
-  margin:0 auto 30px;
-}
-
-.section-kicker {
-  font-size:12px;
-  font-weight:900;
-  color:var(--pink);
-  letter-spacing:1.5px;
-}
-
-h2 {
-  font-size:clamp(25px,4vw,35px);
-  margin:8px 0;
-  color:#321b58;
-}
-
-.section-head p {
-  margin:0;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.9;
-}
-
-.gallery-wrap {
-  max-width:1120px;
-  margin:auto;
-  position:relative;
-  padding:0 52px;
-}
-
-.gallery-track {
-  display:flex;
-  gap:18px;
-  overflow-x:auto;
-  scroll-snap-type:x mandatory;
-  scroll-behavior:smooth;
-  scrollbar-width:none;
-  padding:8px 2px 18px;
-  direction:ltr;
-}
-
-.gallery-track::-webkit-scrollbar {
-  display:none;
-}
-
-.gallery-card {
-  flex:0 0 calc((100% - 36px)/3);
-  scroll-snap-align:center;
-  border-radius:22px;
-  padding:10px;
-  background:#fff;
-  box-shadow:0 10px 30px #3d24600e;
-  border:1px solid #f0e9fa;
-  overflow:hidden;
-}
-
-.gallery-card img {
-  width:100%;
-  height:330px;
-  object-fit:contain;
-  display:block;
-  border-radius:15px;
-  background:#faf7fb;
-}
-
-.gallery-caption {
-  text-align:center;
-  font-weight:800;
-  font-size:13px;
-  padding:10px 4px 2px;
-}
-
-.slide-btn {
-  position:absolute;
-  top:45%;
-  transform:translateY(-50%);
-  width:42px;
-  height:42px;
-  border:0;
-  border-radius:50%;
-  background:#fff;
-  color:var(--purple);
-  font-size:24px;
-  box-shadow:0 5px 20px #321b5822;
-  cursor:pointer;
-  z-index:2;
-}
-
-.slide-btn:hover {
-  background:var(--purple);
-  color:#fff;
-}
-
-.slide-btn.prev {
-  right:0;
-}
-
-.slide-btn.next {
-  left:0;
-}
-
-.dots {
-  display:flex;
-  justify-content:center;
-  gap:8px;
-  margin-top:12px;
-}
-
-.dot {
-  width:8px;
-  height:8px;
-  border:0;
-  border-radius:20px;
-  background:#d9cbea;
-  padding:0;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.dot.active {
-  width:24px;
-  background:var(--pink);
-}
-
-/* مميزات التوصيل */
-.benefits {
-  max-width:1050px;
-  margin:0 auto;
-  padding:62px 22px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-
-.benefit {
-  padding:25px 20px;
-  border:1px solid #f0e9fa;
-  border-radius:20px;
-  text-align:center;
-  background:#fff;
-}
-
-.benefit-icon {
-  font-size:28px;
-}
-
-.benefit h3 {
-  font-size:16px;
-  margin:9px 0 4px;
-  color:#321b58;
-}
-
-.benefit p {
-  font-size:13px;
-  line-height:1.9;
-  color:var(--muted);
-  margin:0;
-}
-
-/* نموذج الطلب */
-.order-section {
-  background:linear-gradient(135deg,#f3edff,#fff1f5);
-  padding:68px 22px;
-}
-
-.order-box {
-  max-width:760px;
-  margin:auto;
-  background:#fff;
-  border-radius:26px;
-  padding:34px;
-  box-shadow:var(--shadow);
-}
-
-.order-box .section-head {
-  margin-bottom:24px;
-}
-
-form {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-}
-
-input,textarea {
-  width:100%;
-  padding:15px 16px;
-  border:1px solid #e8dfef;
-  border-radius:12px;
-  font:inherit;
-  font-size:14px;
-  outline:none;
-  background:#fff;
-  text-align:right;
-}
-
-input:focus,textarea:focus {
-  border-color:var(--purple);
-  box-shadow:0 0 0 3px #7138d51a;
-}
-
-textarea {
-  grid-column:1/-1;
-  min-height:90px;
-  resize:vertical;
-}
-
-form button {
-  grid-column:1/-1;
-}
-
-.form-help {
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  margin:14px 0 0;
-}
-
-/* نهاية الصفحة */
-footer {
-  text-align:center;
-  padding:24px;
-  background:#28183d;
-  color:#eee7f6;
-  font-size:12px;
-}
-
-.whatsapp {
-  position:fixed;
-  bottom:20px;
-  left:20px;
-  width:54px;
-  height:54px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:#20c66a;
-  color:#fff;
-  font-size:25px;
-  box-shadow:0 8px 25px #20c66a55;
-  z-index:30;
-}
-
-/* الهاتف */
-@media(max-width:800px) {
-  .hero {
-    grid-template-columns:1fr;
-    gap:30px;
-    margin:28px auto 50px;
-  }
-
-  .hero-photo {
-    max-width:600px;
-    margin:auto;
-  }
-
-  .gallery-card {
-    flex-basis:calc((100% - 18px)/2);
-  }
-
-  .gallery-card img {
-    height:280px;
-  }
-
-  .benefits {
-    grid-template-columns:1fr;
-  }
-
-  .topbar {
-    height:68px;
-  }
-}
-
-@media(max-width:560px) {
-  .topbar {
-    padding:0 17px;
-  }
-
-  .nav-cta {
-    padding:9px 14px;
-    font-size:12px;
-  }
-
-  .brand-mark {
-    width:38px;
-    height:38px;
-  }
-
-  .brand-copy strong {
-    font-size:15px;
-  }
-
-  .hero {
-    padding:0 17px;
-  }
-
-  .hero-photo {
-    padding:8px;
-    border-radius:22px;
-  }
-
-  .features {
-    gap:8px;
-  }
-
-  .feature {
-    padding:10px 8px;
-    font-size:11px;
-  }
-
-  .feature-icon {
-    width:25px;
-    height:25px;
-  }
-
-  .gallery-section {
-    padding:48px 12px;
-  }
-
-  .gallery-wrap {
-    padding:0 35px;
-  }
-
-  .gallery-card {
-    flex-basis:86%;
-  }
-
-  .gallery-card img {
-    height:330px;
-  }
-
-  .slide-btn {
-    width:34px;
-    height:34px;
-    font-size:20px;
-  }
-
-  .order-box {
-    padding:25px 17px;
-  }
-
-  form {
-    grid-template-columns:1fr;
-  }
-
-  textarea,form button {
-    grid-column:1;
-  }
-
-  .price {
-    font-size:36px;
-  }
-}
-
-  .brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  text-decoration:none;
 }
 
 .brand-logo {
-  width:75px;
-  height:75px;
+  width:65px;
+  height:65px;
   object-fit:contain;
   border-radius:12px;
 }
@@ -622,30 +91,639 @@ footer {
 }
 
 .brand-copy small {
-  font-size:11px;
+  font-size:10px;
   color:#b52c64;
+  letter-spacing:2px;
+  direction:ltr;
+}
+
+.nav-cta {
+  background:linear-gradient(100deg,var(--purple),var(--pink));
+  color:white;
+  padding:10px 24px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:900;
+  transition:.3s;
+}
+
+.nav-cta:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px #ed397944;
+}
+
+/* GALLERY FIRST */
+
+.gallery-section {
+  padding:45px 20px 65px;
+  background:linear-gradient(180deg,#fff0f5,#fff 90%);
+}
+
+.section-head {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.section-kicker {
+  display:inline-block;
+  color:var(--pink);
+  font-size:12px;
+  font-weight:900;
   letter-spacing:2px;
 }
 
+.section-head h2 {
+  font-size:clamp(25px,4vw,38px);
+  color:#48205f;
+  margin:8px 0;
+}
+
+.section-head p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+.gallery-wrap {
+  max-width:1200px;
+  margin:auto;
+  position:relative;
+  padding:0 55px;
+}
+
+.gallery-track {
+  display:flex;
+  flex-direction:row;
+  direction:ltr;
+  gap:18px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  padding:12px 3px 20px;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display:none;
+}
+
+.gallery-card {
+  flex:0 0 calc((100% - 36px)/3);
+  min-width:0;
+  scroll-snap-align:center;
+  background:#fff;
+  padding:10px;
+  border-radius:22px;
+  border:1px solid #f4e3ed;
+  box-shadow:var(--shadow);
+  transition:transform .3s;
+}
+
+.gallery-card:hover {
+  transform:translateY(-5px);
+}
+
+.gallery-card img {
+  width:100%;
+  height:420px;
+  object-fit:contain;
+  display:block;
+  background:#fff8fb;
+  border-radius:15px;
+}
+
+.gallery-caption {
+  text-align:center;
+  font-size:14px;
+  font-weight:800;
+  padding:12px 5px 5px;
+  color:#542b62;
+}
+
+.slide-btn {
+  position:absolute;
+  top:45%;
+  transform:translateY(-50%);
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:#fff;
+  color:var(--purple);
+  font-size:27px;
+  font-weight:bold;
+  box-shadow:0 5px 20px #281b3520;
+  cursor:pointer;
+  z-index:5;
+  transition:.3s;
+}
+
+.slide-btn:hover {
+  background:var(--pink);
+  color:#fff;
+}
+
+.slide-btn.prev {
+  right:0;
+}
+
+.slide-btn.next {
+  left:0;
+}
+
+.dots {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin:12px 0 25px;
+}
+
+.dot {
+  width:9px;
+  height:9px;
+  border:0;
+  border-radius:20px;
+  background:#e4c8d9;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.dot.active {
+  width:25px;
+  background:var(--pink);
+}
+
+.gallery-order {
+  text-align:center;
+  margin-top:20px;
+}
+
+/* BUTTONS */
+
+.main-cta {
+  display:inline-block;
+  border:0;
+  cursor:pointer;
+  background:linear-gradient(100deg,var(--purple),var(--pink));
+  color:white;
+  padding:15px 35px;
+  border-radius:15px;
+  font-size:16px;
+  font-weight:900;
+  box-shadow:0 10px 25px #7138d533;
+  transition:.3s;
+}
+
+.main-cta:hover {
+  transform:translateY(-3px);
+  box-shadow:0 15px 30px #ed397944;
+}
+
+/* PRODUCT INFORMATION */
+
+.hero {
+  max-width:1100px;
+  margin:45px auto 65px;
+  padding:0 25px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+
+.hero-info {
+  animation:fadeUp .8s ease both;
+}
+
+.eyebrow {
+  display:inline-block;
+  padding:8px 17px;
+  border-radius:30px;
+  background:#f5eaff;
+  color:var(--purple);
+  font-size:13px;
+  font-weight:900;
+}
+
+.hero h1 {
+  color:#48205f;
+  font-size:clamp(29px,4vw,44px);
+  line-height:1.5;
+  margin:18px 0;
+}
+
+.intro {
+  color:var(--muted);
+  line-height:2.2;
+  font-size:15px;
+}
+
+.price-line {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin:22px 0;
+}
+
+.price {
+  color:var(--pink);
+  font-size:43px;
+  font-weight:900;
+  direction:ltr;
+}
+
+.price-note {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.features {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:25px 0;
+}
+
+.feature {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:13px 10px;
+  border:1px solid #f1e7f3;
+  background:#fffafd;
+  border-radius:13px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.feature-icon {
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  border-radius:9px;
+  background:#f6eaff;
+  color:var(--purple);
+}
+
+.trust {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:14px;
+}
+
+/* PRODUCT BADGE */
+
+.product-note {
+  padding:25px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#fff0f5,#f4edff);
+  border:1px solid #f5dfea;
+  text-align:center;
+}
+
+.product-note strong {
+  color:#8b1645;
+  font-size:19px;
+}
+
+.product-note p {
+  color:var(--muted);
+  line-height:2;
+  font-size:13px;
+  margin-top:8px;
+}
+
+/* BENEFITS */
+
+.benefits {
+  max-width:1100px;
+  margin:auto;
+  padding:55px 22px 70px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.benefit {
+  padding:27px 20px;
+  border:1px solid #f0e6f3;
+  border-radius:20px;
+  background:#fff;
+  text-align:center;
+  box-shadow:0 8px 25px #281b3508;
+  transition:.3s;
+}
+
+.benefit:hover {
+  transform:translateY(-5px);
+  box-shadow:var(--shadow);
+}
+
+.benefit-icon {
+  font-size:34px;
+}
+
+.benefit h3 {
+  color:#48205f;
+  font-size:16px;
+  margin:10px 0 5px;
+}
+
+.benefit p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+/* ORDER SECTION */
+
+.order-section {
+  padding:75px 20px;
+  background:linear-gradient(135deg,#f4edff,#fff0f5);
+}
+
+.order-box {
+  max-width:750px;
+  margin:auto;
+  background:white;
+  border-radius:25px;
+  padding:35px;
+  box-shadow:var(--shadow);
+}
+
+.order-box .section-head {
+  margin-bottom:25px;
+}
+
+.order-form {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.order-form input,
+.order-form textarea {
+  width:100%;
+  border:1px solid #e9ddeb;
+  border-radius:13px;
+  padding:15px;
+  font-size:14px;
+  outline:none;
+  background:#fff;
+  transition:.3s;
+  text-align:right;
+}
+
+.order-form input:focus,
+.order-form textarea:focus {
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px #7138d51a;
+}
+
+.order-form textarea {
+  grid-column:1/-1;
+  min-height:100px;
+  resize:vertical;
+}
+
+.order-form button {
+  grid-column:1/-1;
+  width:100%;
+}
+
+.form-help {
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:17px;
+  line-height:2;
+}
+
+/* FOOTER */
+
+footer {
+  background:#28183d;
+  color:#fff;
+  padding:30px 15px;
+  text-align:center;
+}
+
+footer strong {
+  font-size:19px;
+}
+
+footer p {
+  color:#d8cde2;
+  font-size:12px;
+  margin-top:8px;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  width:57px;
+  height:57px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#20c66a;
+  color:#fff;
+  font-size:28px;
+  box-shadow:0 8px 25px #20c66a55;
+  z-index:200;
+  transition:.3s;
+}
+
+.whatsapp:hover {
+  transform:scale(1.1);
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+  from {
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* TABLET */
+
+@media(max-width:850px) {
+
+  .gallery-card {
+    flex:0 0 calc((100% - 18px)/2);
+  }
+
+  .gallery-card img {
+    height:350px;
+  }
+
+  .hero {
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+
+  .benefits {
+    grid-template-columns:1fr 1fr;
+  }
+
+}
+
+/* MOBILE */
+
 @media(max-width:560px) {
+
+  .topbar {
+    height:72px;
+    padding:0 13px;
+  }
+
+  .brand {
+    gap:8px;
+  }
+
   .brand-logo {
-    width:58px;
-    height:58px;
+    width:54px;
+    height:54px;
   }
 
   .brand-copy strong {
     font-size:15px;
   }
+
+  .brand-copy small {
+    font-size:8px;
+    letter-spacing:1px;
+  }
+
+  .nav-cta {
+    padding:9px 14px;
+    font-size:12px;
+  }
+
+  .gallery-section {
+    padding:32px 10px 45px;
+  }
+
+  .section-head {
+    padding:0 8px;
+    margin-bottom:20px;
+  }
+
+  .section-head h2 {
+    font-size:25px;
+  }
+
+  .section-head p {
+    font-size:12px;
+  }
+
+  .gallery-wrap {
+    padding:0 32px;
+  }
+
+  .gallery-card {
+    flex:0 0 90%;
+    padding:7px;
+    border-radius:18px;
+  }
+
+  .gallery-card img {
+    height:380px;
+  }
+
+  .gallery-caption {
+    font-size:12px;
+  }
+
+  .slide-btn {
+    width:33px;
+    height:33px;
+    font-size:21px;
+  }
+
+  .gallery-order .main-cta {
+    width:90%;
+    padding:13px 10px;
+    font-size:14px;
+  }
+
+  .hero {
+    margin:30px auto 45px;
+    padding:0 17px;
+  }
+
+  .hero h1 {
+    font-size:29px;
+  }
+
+  .intro {
+    font-size:13px;
+  }
+
+  .price {
+    font-size:36px;
+  }
+
+  .features {
+    gap:8px;
+  }
+
+  .feature {
+    font-size:11px;
+    padding:10px 7px;
+  }
+
+  .benefits {
+    grid-template-columns:1fr;
+    padding:40px 18px;
+  }
+
+  .order-section {
+    padding:50px 13px;
+  }
+
+  .order-box {
+    padding:25px 16px;
+    border-radius:20px;
+  }
+
+  .order-form {
+    grid-template-columns:1fr;
+  }
+
+  .order-form textarea,
+  .order-form button {
+    grid-column:1;
+  }
+
+  .whatsapp {
+    width:50px;
+    height:50px;
+    bottom:15px;
+    left:15px;
+  }
+
 }
-  
+
 @media(prefers-reduced-motion:reduce) {
   html {
     scroll-behavior:auto;
   }
 
-  * {
-    transition:none!important;
+  *,*::before,*::after {
     animation:none!important;
+    transition:none!important;
   }
 }
 </style>
@@ -653,15 +731,12 @@ footer {
 
 <body>
 
+<!-- HEADER -->
 
 <header class="topbar">
 
   <a class="brand" href="#">
-    <img
-      src="kkk.jpeg"
-      alt="SI AZIZ Lingerie"
-      class="brand-logo"
-    >
+    <img src="kkk.jpeg" alt="شعار سي عزيز" class="brand-logo">
 
     <span class="brand-copy">
       <strong>سي عزيز</strong>
@@ -669,29 +744,105 @@ footer {
     </span>
   </a>
 
-  <a class="nav-cta" href="#commande">
-    اطلب الآن
+  <a href="#commande" class="nav-cta">
+    اطلبي الآن
   </a>
 
 </header>
 
-
 <main>
 
-<!-- الواجهة الرئيسية -->
-<section class="hero">
+<!-- 1. ALL PRODUCT PHOTOS FIRST -->
 
-  <div class="hero-photo">
-    <img src="WhatsApp Image 2026-12-03 at 13.51.34.jpeg" alt="قميص نوم أحمر بالدانتيل">
+<section class="gallery-section">
+
+  <div class="section-head">
+    <span class="section-kicker">✦ SI AZIZ COLLECTION ✦</span>
+
+    <h2>اكتشفي منتجنا الجديد ❤️</h2>
+
+    <p>
+      شاهدي جميع الصور والتفاصيل من زوايا مختلفة.
+    </p>
   </div>
 
-  <div class="hero-copy">
-    <span class="eyebrow">✦ تشكيلة سي عزيز</span>
+  <div class="gallery-wrap">
+
+    <button class="slide-btn prev" type="button"
+      id="prevBtn" aria-label="الصورة السابقة">‹</button>
+
+    <div class="gallery-track" id="galleryTrack">
+
+      <article class="gallery-card">
+        <img src="kk.jpeg" alt="الصورة الرئيسية للمنتج">
+        <div class="gallery-caption">الصورة الرئيسية</div>
+      </article>
+
+      <article class="gallery-card">
+        <img src="kk2.jpeg" alt="الصورة الثانية للمنتج">
+        <div class="gallery-caption">زاوية أخرى</div>
+      </article>
+
+      <article class="gallery-card">
+        <img src="kk3.jpeg" alt="تفاصيل المنتج">
+        <div class="gallery-caption">تفاصيل المنتج</div>
+      </article>
+
+      <article class="gallery-card">
+        <img src="kk4.jpeg" alt="الصورة الرابعة للمنتج">
+        <div class="gallery-caption">جودة التشطيب</div>
+      </article>
+
+      <article class="gallery-card">
+        <img src="kk5.jpeg" alt="الصورة الخامسة للمنتج">
+        <div class="gallery-caption">التصميم والأناقة</div>
+      </article>
+
+    </div>
+
+    <button class="slide-btn next" type="button"
+      id="nextBtn" aria-label="الصورة التالية">›</button>
+
+  </div>
+
+  <div class="dots" id="galleryDots"></div>
+
+  <div class="gallery-order">
+    <a href="#commande" class="main-cta">
+      اطلبي الآن بـ 149 درهم ❤️
+    </a>
+  </div>
+
+</section>
+
+<!-- 2. PRODUCT INFORMATION -->
+
+<section class="hero">
+
+  <div class="product-note">
+    <strong>✨ تشكيلة سي عزيز ✨</strong>
+
+    <p>
+      اختاري الأناقة والراحة مع تشكيلتنا المميزة.
+      منتج بتصميم أنيق وتفاصيل جميلة.
+    </p>
+
+    <p style="font-size:35px;margin-top:15px">
+      ❤️
+    </p>
+  </div>
+
+  <div class="hero-info">
+
+    <span class="eyebrow">✦ منتج مميز ✦</span>
 
     <h1>قميص نوم أحمر بالدانتيل</h1>
 
     <p class="intro">
-     طقم ملابس نوم نسائي مكوّن من قطعتين، مصنوع من الدانتيل الناعم والقماش الشبكي الشفاف، بتصميم أنيق وجذاب، خفيف ومريح مع أربطة قابلة للتعديل. متوفر بمقاس موحّد (Taille Unique) يناسب أغلب مقاسات النساء. مثالي لإطلالة أنثوية ورومانسية..
+      قميص نوم نسائي بتصميم أنيق، مصنوع من الدانتيل الناعم
+      والقماش الشبكي، مع تفاصيل جميلة وأربطة قابلة للتعديل.
+      خفيف ومريح، مناسب لإطلالة أنيقة.
+      متوفر بمقاس موحد (Taille Unique) يناسب أغلب المقاسات.
     </p>
 
     <div class="price-line">
@@ -700,6 +851,7 @@ footer {
     </div>
 
     <div class="features">
+
       <div class="feature">
         <span class="feature-icon">✓</span>
         مقاس موحد
@@ -719,142 +871,106 @@ footer {
         <span class="feature-icon">💵</span>
         الأداء عند الاستلام
       </div>
+
     </div>
 
-    <a class="main-cta" href="#commande">
+    <a href="#commande" class="main-cta">
       اطلبي منتجك الآن
     </a>
 
-    <div class="trust">
+    <p class="trust">
       الأداء مباشرة عند استلام الطلبية.
-    </div>
+    </p>
+
   </div>
 
 </section>
 
-<!-- معرض الصور -->
-<section class="gallery-section">
+<!-- 3. DELIVERY BENEFITS -->
 
-  <div class="section-head">
-    <span class="section-kicker">معرض المنتج</span>
-    <h2>اكتشفي جميع التفاصيل</h2>
-    <p>تصفحي الصور جانبياً لمشاهدة المنتج من زوايا مختلفة.</p>
-  </div>
-
-  <div class="gallery-wrap">
-
-    <button class="slide-btn prev" type="button" aria-label="الصورة السابقة" id="prevBtn">‹</button>
-
-    <div class="gallery-track" id="galleryTrack">
-
-      <article class="gallery-card">
-        <img src="kk.jpeg" alt="الصورة الرئيسية للمنتج">
-        <div class="gallery-caption">الصورة الرئيسية</div>
-      </article>
-
-      <article class="gallery-card optional-photo">
-        <img src="kk2.jpeg" alt="الصورة الثانية للمنتج">
-        <div class="gallery-caption">زاوية أخرى</div>
-      </article>
-
-      <article class="gallery-card optional-photo">
-        <img src="kk3.jpeg" alt="تفاصيل المنتج">
-        <div class="gallery-caption">تفاصيل المنتج</div>
-      </article>
-
-      <article class="gallery-card optional-photo">
-        <img src="kk4.jpeg" alt="صورة إضافية للمنتج">
-        <div class="gallery-caption">جودة التشطيب</div>
-      </article>
-
-      <article class="gallery-card optional-photo">
-        <img src="kk5.jpeg" alt="صورة إضافية للمنتج">
-        <div class="gallery-caption">جودة التشطيب</div>
-      </article>
- 
-    </div>
-
-    <button class="slide-btn next" type="button" aria-label="الصورة التالية" id="nextBtn">›</button>
-
-  </div>
-
-  <div class="dots" id="galleryDots"></div>
-
-</section>
-
-<!-- مميزات الطلب -->
 <section class="benefits">
 
   <article class="benefit">
     <div class="benefit-icon">🚚</div>
     <h3>توصيل مجاني</h3>
-    <p>التوصيل إلى باب المنزل بدون مصاريف إضافية.</p>
+    <p>
+      التوصيل إلى باب المنزل بدون مصاريف إضافية.
+    </p>
   </article>
 
   <article class="benefit">
-    <div class="benefit-icon">💳</div>
+    <div class="benefit-icon">💵</div>
     <h3>الأداء عند الاستلام</h3>
-    <p>تؤدين ثمن الطلبية عند وصولها إليك.</p>
+    <p>
+      تؤدين ثمن الطلبية عند وصولها إليك.
+    </p>
   </article>
 
   <article class="benefit">
     <div class="benefit-icon">📞</div>
     <h3>تأكيد الطلب</h3>
-    <p>سنتواصل معك هاتفياً لتأكيد معلومات الطلب.</p>
+    <p>
+      سنتواصل معك هاتفياً لتأكيد معلومات الطلب.
+    </p>
   </article>
 
 </section>
 
-<!-- نموذج الطلب -->
+<!-- 4. ORDER FORM -->
+
 <section class="order-section" id="commande">
 
   <div class="order-box">
 
     <div class="section-head">
-      <span class="section-kicker">الطلب</span>
-      <h2>أكملي طلبك الآن</h2>
-      <p>املئي المعلومات التالية لإرسال طلبك عبر واتساب.</p>
+
+      <span class="section-kicker">✦ SI AZIZ COLLECTION ✦</span>
+
+      <h2>أكملي طلبك الآن ❤️</h2>
+
+      <p>
+        املئي المعلومات التالية لإرسال طلبك عبر واتساب.
+      </p>
+
     </div>
 
-    <form id="orderForm">
+    <form class="order-form" id="orderForm">
 
       <input
         id="name"
-        name="name"
-        autocomplete="name"
+        type="text"
         placeholder="الاسم الكامل"
+        autocomplete="name"
         required
       >
 
       <input
         id="phone"
-        name="phone"
         type="tel"
-        inputmode="tel"
-        autocomplete="tel"
         placeholder="رقم الهاتف"
+        autocomplete="tel"
+        inputmode="tel"
         required
       >
 
       <input
         id="city"
-        name="city"
-        autocomplete="address-level2"
+        type="text"
         placeholder="المدينة"
+        autocomplete="address-level2"
         required
       >
 
       <input
         id="address"
-        name="address"
-        autocomplete="street-address"
+        type="text"
         placeholder="العنوان الكامل"
+        autocomplete="street-address"
         required
       >
 
       <textarea
         id="note"
-        name="note"
         placeholder="ملاحظة إضافية (اختياري)"
       ></textarea>
 
@@ -865,7 +981,7 @@ footer {
     </form>
 
     <p class="form-help">
-      الثمن: 170 درهم · توصيل مجاني · الأداء عند الاستلام
+      الثمن: 149 درهم · التوصيل مجاني · الأداء عند الاستلام
     </p>
 
   </div>
@@ -874,19 +990,44 @@ footer {
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  © 2026 SI AZIZ COLLECTION — جميع الحقوق محفوظة
+
+  <strong>SI AZIZ COLLECTION</strong>
+
+  <p>
+    الأناقة تبدأ من اختيارك ❤️
+  </p>
+
+  <p>
+    © 2026 جميع الحقوق محفوظة
+  </p>
+
 </footer>
 
-<a class="whatsapp" id="whatsappLink" href="#" aria-label="تواصل معنا عبر واتساب">✆</a>
+<!-- FLOATING WHATSAPP -->
+
+<a
+  class="whatsapp"
+  id="whatsappLink"
+  href="https://wa.me/212693270710"
+  target="_blank"
+  rel="noopener"
+  aria-label="تواصل عبر واتساب"
+>
+  ✆
+</a>
 
 <script>
 
-// ضع رقم واتساب الخاص بالمتجر هنا.
-// مثال المغرب: 2126XXXXXXXX
-// بدون + أو مسافات أو شرطات.
+// رقم واتساب المتجر
+// المغرب: 212 + رقم الهاتف بدون الصفر الأول
 
 const SHOP_WHATSAPP = "212693270710";
+
+
+// ORDER FORM
 
 const form = document.getElementById("orderForm");
 
@@ -894,23 +1035,40 @@ form.addEventListener("submit", function(event) {
 
   event.preventDefault();
 
-  if (SHOP_WHATSAPP === "212600000000") {
-    alert("المرجو وضع رقم واتساب الخاص بالمتجر في ملف index.html أولا.");
+  const value = id =>
+    document.getElementById(id).value.trim();
+
+  const name = value("name");
+  const phone = value("phone");
+  const city = value("city");
+  const address = value("address");
+  const note = value("note");
+
+  if (!name || !phone || !city || !address) {
+    alert("المرجو ملء جميع المعلومات المطلوبة.");
     return;
   }
 
-  const value = id => document.getElementById(id).value.trim();
-
   const message = [
-    "السلام عليكم، أريد تأكيد طلبي من SI AZIZ COLLECTION:",
+
+    "السلام عليكم، أريد تأكيد طلبي من SI AZIZ COLLECTION ❤️",
+
     "المنتج: قميص نوم أحمر بالدانتيل",
+
     "الثمن: 149 درهم",
-    "الاسم الكامل: " + value("name"),
-    "رقم الهاتف: " + value("phone"),
-    "المدينة: " + value("city"),
-    "العنوان: " + value("address"),
-    "ملاحظة: " + (value("note") || "لا توجد"),
+
+    "الاسم الكامل: " + name,
+
+    "رقم الهاتف: " + phone,
+
+    "المدينة: " + city,
+
+    "العنوان: " + address,
+
+    "ملاحظة: " + (note || "لا توجد"),
+
     "التوصيل مجاني والأداء عند الاستلام."
+
   ].join("\n");
 
   const url =
@@ -923,71 +1081,71 @@ form.addEventListener("submit", function(event) {
 
 });
 
-// زر واتساب العائم
-document.getElementById("whatsappLink").addEventListener("click", function(event) {
 
-  event.preventDefault();
+// GALLERY SLIDER
 
-  if (SHOP_WHATSAPP === "212600000000") {
-    alert("المرجو إضافة رقم واتساب الخاص بالمتجر أولا.");
-    return;
-  }
-
-  window.open(
-    "https://wa.me/" + SHOP_WHATSAPP,
-    "_blank",
-    "noopener"
-  );
-
-});
-
-// معرض الصور المتحرك
 const track = document.getElementById("galleryTrack");
+
 const dotsBox = document.getElementById("galleryDots");
 
-function visibleCards() {
+const prevBtn = document.getElementById("prevBtn");
+
+const nextBtn = document.getElementById("nextBtn");
+
+
+function getCards() {
+
   return [...track.querySelectorAll(".gallery-card")];
+
 }
 
-// إخفاء الصور الإضافية إذا لم تكن موجودة
-visibleCards().forEach(card => {
+
+// Hide missing images
+
+getCards().forEach(card => {
 
   const img = card.querySelector("img");
 
-  img.addEventListener("error", () => {
+  img.addEventListener("error", function() {
 
-    if (card.classList.contains("optional-photo")) {
-      card.remove();
-      refreshDots();
-    }
+    card.remove();
+
+    refreshDots();
 
   });
 
 });
 
+
 function refreshDots() {
 
-  const items = visibleCards();
+  const cards = getCards();
+
   dotsBox.innerHTML = "";
 
-  items.forEach((item, index) => {
+  cards.forEach((card,index) => {
 
     const dot = document.createElement("button");
 
     dot.type = "button";
-    dot.className = "dot" + (index === 0 ? " active" : "");
+
+    dot.className = "dot";
 
     dot.setAttribute(
       "aria-label",
       "عرض الصورة " + (index + 1)
     );
 
-    dot.addEventListener("click", () => {
+    dot.addEventListener("click", function() {
 
-      item.scrollIntoView({
+      card.scrollIntoView({
+
         behavior:"smooth",
+
         block:"nearest",
+
         inline:"center"
+
       });
 
     });
@@ -1000,90 +1158,107 @@ function refreshDots() {
 
 }
 
-function updateDots() {
 
-  const items = visibleCards();
-  const dots = [...dotsBox.children];
+function getCurrentIndex() {
 
-  if (!items.length) return;
+  const cards = getCards();
 
-  const center =
-    track.getBoundingClientRect().left +
-    track.clientWidth / 2;
-
-  let active = 0;
-  let minDistance = Infinity;
-
-  items.forEach((item, index) => {
-
-    const rect = item.getBoundingClientRect();
-
-    const itemCenter = rect.left + rect.width / 2;
-    const distance = Math.abs(center - itemCenter);
-
-    if (distance < minDistance) {
-      minDistance = distance;
-      active = index;
-    }
-
-  });
-
-  dots.forEach((dot, index) => {
-    dot.classList.toggle("active", index === active);
-  });
-
-}
-
-function moveSlide(direction) {
-
-  const items = visibleCards();
-
-  if (!items.length) return;
+  if (!cards.length) return 0;
 
   const center =
     track.getBoundingClientRect().left +
     track.clientWidth / 2;
 
   let current = 0;
+
   let minDistance = Infinity;
 
-  items.forEach((item, index) => {
+  cards.forEach((card,index) => {
 
-    const rect = item.getBoundingClientRect();
+    const rect = card.getBoundingClientRect();
 
-    const distance = Math.abs(
-      center - (rect.left + rect.width / 2)
-    );
+    const cardCenter = rect.left + rect.width / 2;
+
+    const distance = Math.abs(center - cardCenter);
 
     if (distance < minDistance) {
+
       minDistance = distance;
+
       current = index;
+
     }
 
   });
 
-  const next = Math.max(
-    0,
-    Math.min(items.length - 1, current + direction)
-  );
+  return current;
 
-  items[next].scrollIntoView({
-    behavior:"smooth",
-    block:"nearest",
-    inline:"center"
+}
+
+
+function updateDots() {
+
+  const current = getCurrentIndex();
+
+  [...dotsBox.children].forEach((dot,index) => {
+
+    dot.classList.toggle(
+      "active",
+      index === current
+    );
+
   });
 
 }
 
-document.getElementById("prevBtn")
-  .addEventListener("click", () => moveSlide(-1));
 
-document.getElementById("nextBtn")
-  .addEventListener("click", () => moveSlide(1));
+function moveSlide(direction) {
 
-track.addEventListener("scroll", updateDots, {passive:true});
+  const cards = getCards();
+
+  if (!cards.length) return;
+
+  const current = getCurrentIndex();
+
+  const next = Math.max(
+    0,
+    Math.min(cards.length - 1, current + direction)
+  );
+
+  cards[next].scrollIntoView({
+
+    behavior:"smooth",
+
+    block:"nearest",
+
+    inline:"center"
+
+  });
+
+}
+
+
+prevBtn.addEventListener("click", function() {
+
+  moveSlide(-1);
+
+});
+
+
+nextBtn.addEventListener("click", function() {
+
+  moveSlide(1);
+
+});
+
+
+track.addEventListener("scroll", updateDots, {
+  passive:true
+});
+
 
 window.addEventListener("resize", updateDots);
+
 
 refreshDots();
 
