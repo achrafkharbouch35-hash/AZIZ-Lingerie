@@ -4,20 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="عزيز لانجري - ملابس نسائية، توصيل مجاني وأداء عند الاستلام">
-<title>عزيز لانجري | SI AZIZ LINGERIE</title>
+<meta name="description" content="LINGERIE - تشكيلة ملابس نسائية، 149 درهم، توصيل مجاني">
+<title>سي  لانجري |  LINGERIE</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --pink:#e83e78;
-  --purple:#762e72;
-  --dark:#291a2b;
-  --light:#fff4f8;
+  --pink:#ed4384;
+  --purple:#74327c;
+  --dark:#281a2c;
+  --light:#fff2f7;
   --muted:#887987;
-  --shadow:0 12px 35px rgba(65,25,55,.10);
+  --shadow:0 12px 35px rgba(65,25,55,.12);
 }
 
 * {
@@ -41,14 +41,14 @@ a {text-decoration:none;color:inherit;}
 /* HEADER */
 
 header {
-  height:75px;
+  height:76px;
   padding:0 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   position:sticky;
   top:0;
-  z-index:20;
+  z-index:50;
   background:rgba(255,255,255,.96);
   backdrop-filter:blur(12px);
   border-bottom:1px solid #f5e5ed;
@@ -61,8 +61,8 @@ header {
 }
 
 .brand img {
-  width:55px;
-  height:55px;
+  width:57px;
+  height:57px;
   object-fit:contain;
 }
 
@@ -85,13 +85,19 @@ header {
   padding:10px 22px;
   border-radius:30px;
   font-weight:800;
+  transition:.3s;
+}
+
+.header-btn:hover {
+  background:var(--pink);
+  transform:translateY(-2px);
 }
 
 /* INTRO */
 
 .intro {
   text-align:center;
-  padding:32px 15px 15px;
+  padding:35px 15px 18px;
   animation:fadeIn .8s ease;
 }
 
@@ -102,7 +108,7 @@ header {
 }
 
 .intro h1 {
-  font-size:clamp(25px,4vw,40px);
+  font-size:clamp(26px,4vw,42px);
   color:var(--purple);
   margin:8px 0;
 }
@@ -112,19 +118,19 @@ header {
   font-size:14px;
 }
 
-/* PHOTO GALLERY - FIRST SECTION */
+/* GALLERY FIRST */
 
 .gallery {
   max-width:1200px;
-  margin:20px auto 35px;
+  margin:20px auto 40px;
   padding:0 20px;
 }
 
 .gallery-main {
-  height:500px;
+  height:520px;
   border-radius:25px;
   overflow:hidden;
-  background:var(--light);
+  background:linear-gradient(135deg,#fff1f6,#f5eafb);
   box-shadow:var(--shadow);
   position:relative;
   cursor:zoom-in;
@@ -146,12 +152,13 @@ header {
   position:absolute;
   bottom:15px;
   right:15px;
-  background:#fff;
+  background:white;
   color:var(--purple);
-  padding:7px 15px;
+  padding:8px 17px;
   border-radius:30px;
   font-size:12px;
   font-weight:800;
+  pointer-events:none;
 }
 
 /* SLIDER */
@@ -169,6 +176,7 @@ header {
   scroll-behavior:smooth;
   scrollbar-width:none;
   padding:5px 2px 15px;
+  direction:ltr;
 }
 
 .slider::-webkit-scrollbar {display:none;}
@@ -185,12 +193,19 @@ header {
   transition:.25s;
 }
 
-.thumb.active {border-color:var(--pink);}
+.thumb:hover {
+  transform:translateY(-4px);
+}
+
+.thumb.active {
+  border-color:var(--pink);
+}
 
 .thumb img {
   width:100%;
   height:100%;
   object-fit:contain;
+  display:block;
 }
 
 .arrow {
@@ -198,20 +213,20 @@ header {
   top:40%;
   transform:translateY(-50%);
   z-index:3;
-  width:40px;
-  height:40px;
+  width:42px;
+  height:42px;
   border:0;
   border-radius:50%;
   background:white;
   color:var(--purple);
-  font-size:25px;
+  font-size:27px;
   box-shadow:var(--shadow);
 }
 
 .arrow.right {right:-12px;}
 .arrow.left {left:-12px;}
 
-/* PRODUCT DETAILS */
+/* PRODUCT */
 
 .product {
   max-width:1050px;
@@ -236,14 +251,19 @@ header {
 }
 
 .price {
-  font-size:43px;
+  font-size:45px;
   color:var(--pink);
   font-weight:900;
   margin:17px 0;
 }
 
-.price small {
-  font-size:16px;
+.price small {font-size:17px;}
+
+.old-price {
+  color:#aaa;
+  font-size:17px;
+  text-decoration:line-through;
+  margin-right:10px;
 }
 
 .features {
@@ -280,11 +300,23 @@ header {
   box-shadow:0 10px 25px #e83e7840;
 }
 
+.product-extra {
+  background:var(--light);
+  padding:30px;
+  border-radius:22px;
+  line-height:2;
+}
+
+.product-extra h3 {
+  color:var(--purple);
+  margin-bottom:10px;
+}
+
 /* BENEFITS */
 
 .benefits {
   background:var(--light);
-  padding:45px 20px;
+  padding:50px 20px;
 }
 
 .benefits h2 {
@@ -307,13 +339,18 @@ header {
   padding:25px 15px;
   border-radius:18px;
   box-shadow:var(--shadow);
+  transition:.3s;
+}
+
+.benefit:hover {
+  transform:translateY(-5px);
 }
 
 .benefit .icon {font-size:30px;}
 .benefit h3 {color:var(--purple);margin:10px 0;}
 .benefit p {font-size:13px;color:var(--muted);}
 
-/* ORDER FORM */
+/* ORDER */
 
 .order-section {
   padding:65px 20px;
@@ -329,7 +366,10 @@ header {
   box-shadow:var(--shadow);
 }
 
-.order-heading {text-align:center;margin-bottom:25px;}
+.order-heading {
+  text-align:center;
+  margin-bottom:25px;
+}
 
 .order-heading h2 {
   color:var(--purple);
@@ -356,6 +396,7 @@ input,textarea {
   outline:none;
   font-size:14px;
   background:#fff;
+  text-align:right;
 }
 
 input:focus,textarea:focus {
@@ -370,6 +411,11 @@ textarea {
 }
 
 form button {grid-column:1/-1;}
+
+form button:disabled {
+  opacity:.65;
+  cursor:wait;
+}
 
 .form-note {
   text-align:center;
@@ -399,22 +445,24 @@ form button {grid-column:1/-1;}
   color:#b42318;
 }
 
-/* ZOOM */
+/* IMAGE ZOOM */
 
-.zoom {
+.image-zoom {
   position:fixed;
   inset:0;
-  z-index:100;
-  background:rgba(20,10,20,.94);
+  z-index:99999;
+  background:rgba(15,8,18,.95);
   display:none;
   justify-content:center;
   align-items:center;
   padding:20px;
 }
 
-.zoom.show {display:flex;}
+.image-zoom.active {
+  display:flex;
+}
 
-.zoom img {
+.image-zoom img {
   max-width:95%;
   max-height:88vh;
   object-fit:contain;
@@ -423,13 +471,30 @@ form button {grid-column:1/-1;}
 
 .close-zoom {
   position:absolute;
-  top:20px;
-  left:25px;
+  top:15px;
+  right:25px;
   color:white;
-  font-size:35px;
+  font-size:40px;
   background:none;
   border:0;
+  z-index:2;
 }
+
+.zoom-arrow {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:45px;
+  height:45px;
+  border:0;
+  border-radius:50%;
+  background:white;
+  color:var(--purple);
+  font-size:27px;
+}
+
+.zoom-prev {right:15px;}
+.zoom-next {left:15px;}
 
 /* FOOTER */
 
@@ -449,14 +514,22 @@ footer {
 /* MOBILE */
 
 @media(max-width:750px) {
-  header {padding:0 15px;height:68px;}
-  .brand img {width:45px;height:45px;}
+  header {
+    padding:0 15px;
+    height:68px;
+  }
+
+  .brand img {
+    width:46px;
+    height:46px;
+  }
+
   .brand-text strong {font-size:16px;}
   .header-btn {font-size:12px;padding:9px 14px;}
 
   .gallery {padding:0 12px;}
   .gallery-main {height:390px;border-radius:18px;}
-  .thumb {flex-basis:135px;height:145px;}
+  .thumb {flex-basis:140px;height:145px;}
 
   .product {
     grid-template-columns:1fr;
@@ -476,82 +549,91 @@ footer {
   .gallery-main {height:340px;}
   .features {gap:8px;}
   .feature {font-size:12px;}
+  .price {font-size:39px;}
+  .image-zoom {padding:10px;}
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
   <a class="brand" href="#">
-    <img src="kkkk.jpeg" alt="شعار عزيز لانجري">
+    <img src="kkk.jpeg" alt="شعار لانجري">
     <span class="brand-text">
-      <strong>عزيز لانجري</strong>
-      <small>SI AZIZ LINGERIE</small>
+      <strong> لانجري</strong>
+      <small>LINGERIE</small>
     </span>
   </a>
+
   <a class="header-btn" href="#commande">اطلبي الآن</a>
 </header>
 
 <main>
 
 <!-- INTRO -->
+
 <section class="intro">
-  <span>✦ مرحباً بكِ في عزيز لانجري ✦</span>
+  <span>✦ مرحباً بكِ في لانجري ✦</span>
   <h1>اكتشفي تشكيلتنا الجديدة</h1>
   <p>أناقة وجودة وراحة في كل التفاصيل</p>
 </section>
 
-<!-- PHOTOS FIRST -->
+<!-- GALLERY -->
+
 <section class="gallery">
 
-  <div class="gallery-main" id="mainPhoto" role="button" tabindex="0" aria-label="تكبير الصورة الرئيسية">
+  <div class="gallery-main" id="mainPhoto">
     <img
       id="mainImage"
       src="kkkk.jpeg"
       alt="قميص نوم أحمر بالدانتيل"
     >
-    <span class="photo-label">✦ اكتشفي المنتج</span>
+    <span class="photo-label">✦ اضغطي لتكبير الصورة</span>
   </div>
 
   <div class="slider-area">
 
-    <button class="arrow right" id="prev" type="button">‹</button>
+    <button class="arrow right" id="prev" type="button" aria-label="السابق">‹</button>
 
     <div class="slider" id="slider">
 
       <div class="thumb active">
-        <img src="kk.jpeg" alt="صورة المنتج 1">
+        <img src="kk.jpeg" alt="الصورة الأولى">
       </div>
 
       <div class="thumb">
-        <img src="kk2.jpeg" alt="صورة المنتج 2">
+        <img src="kk2.jpeg" alt="الصورة الثانية">
       </div>
 
       <div class="thumb">
-        <img src="kk3.jpeg" alt="صورة المنتج 3">
+        <img src="kk3.jpeg" alt="الصورة الثالثة">
       </div>
 
       <div class="thumb">
-        <img src="kk4.jpeg" alt="صورة المنتج 4">
+        <img src="kk4.jpeg" alt="الصورة الرابعة">
       </div>
 
       <div class="thumb">
-        <img src="kk5.jpeg" alt="صورة المنتج 5">
+        <img src="kk5.jpeg" alt="الصورة الخامسة">
       </div>
 
       <div class="thumb">
-        <img src="WhatsApp Image 2026-12-03 at 13.51.34.jpeg" alt="الصورة الرئيسية">
+        <img src="kkkk.jpeg" alt="الصورة الرئيسية">
       </div>
 
     </div>
 
-    <button class="arrow left" id="next" type="button">›</button>
+    <button class="arrow left" id="next" type="button" aria-label="التالي">›</button>
 
   </div>
+
 </section>
 
 <!-- PRODUCT -->
+
 <section class="product">
 
   <div class="product-info">
@@ -559,13 +641,15 @@ footer {
     <h2>قميص نوم أحمر بالدانتيل</h2>
 
     <p>
-      اكتشفي أناقة هذا التصميم المميز المكوّن من قطعتين،
+      طقم ملابس نوم نسائي مكوّن من قطعتين،
       مصنوع من الدانتيل الناعم والقماش الشبكي،
       بتصميم أنيق وخفيف ومريح.
       متوفر بمقاس موحد.
     </p>
 
-    <div class="price">170 <small>درهم</small></div>
+    <div class="price">
+      149 <small>DH</small>
+    </div>
 
     <div class="features">
       <div class="feature">✓ مقاس موحد</div>
@@ -578,19 +662,21 @@ footer {
 
   </div>
 
-  <div>
-    <h2 style="color:var(--purple);margin-bottom:15px">
-      لماذا تختارين عزيز لانجري؟
-    </h2>
-    <p style="color:var(--muted);line-height:2">
+  <div class="product-extra">
+    <h3>لماذا تختارين لانجري؟</h3>
+    <p>
       تجربة تسوق سهلة وآمنة، مع إمكانية الدفع عند الاستلام
       وتوصيل طلبك حتى باب المنزل.
+    </p>
+    <p style="margin-top:12px;color:var(--pink);font-weight:900">
+      ✨ الثمن 149 درهم فقط
     </p>
   </div>
 
 </section>
 
 <!-- BENEFITS -->
+
 <section class="benefits">
 
   <h2>خدماتنا من أجلكِ</h2>
@@ -618,7 +704,8 @@ footer {
   </div>
 </section>
 
-<!-- ORDER -->
+<!-- ORDER FORM -->
+
 <section class="order-section" id="commande">
 
   <div class="order-box">
@@ -683,7 +770,7 @@ footer {
     <div id="result" role="status"></div>
 
     <p class="form-note">
-      170 درهم للقطعة · التوصيل مجاني · الدفع عند الاستلام
+      149 درهم للقطعة · التوصيل مجاني · الدفع عند الاستلام
     </p>
 
   </div>
@@ -692,68 +779,267 @@ footer {
 </main>
 
 <footer>
-  © 2026 SI AZIZ LINGERIE — جميع الحقوق محفوظة
+  © 2026 LINGERIE — جميع الحقوق محفوظة
 </footer>
 
-<!-- IMAGE ZOOM -->
-<div class="zoom" id="zoom">
+<!-- ZOOM WINDOW -->
+
+<div class="image-zoom" id="imageZoom">
+
   <button class="close-zoom" id="closeZoom" type="button">×</button>
-  <img id="zoomImage" src="" alt="صورة مكبرة للمنتج">
+
+  <button class="zoom-arrow zoom-prev" id="zoomPrev" type="button">‹</button>
+
+  <img id="zoomedImage" src="" alt="صورة مكبرة">
+
+  <button class="zoom-arrow zoom-next" id="zoomNext" type="button">›</button>
+
 </div>
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5fFUGJvhrRDeKckZdY89brvdGTVhohwrrUvArxYMXwWAYmF-cvSfXZvJuaTDw0ru7iA/exec";
+
+// =====================================
+// GOOGLE SHEETS CONFIGURATION
+// =====================================
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbw5fFUGJvhrRDeKckZdY89brvdGTVhohwrrUvArxYMXwWAYmF-cvSfXZvJuaTDw0ru7iA/exec";
+
+const PRODUCT_NAME = "قميص نوم أحمر بالدانتيل";
+const PRODUCT_PRICE = 149;
+
+// =====================================
+// GALLERY SLIDER
+// =====================================
+
+const slider = document.getElementById("slider");
+const mainImage = document.getElementById("mainImage");
+const thumbs = [...document.querySelectorAll(".thumb")];
+
+function selectImage(thumb) {
+
+  const img = thumb.querySelector("img");
+
+  mainImage.src = img.src;
+  mainImage.alt = img.alt;
+
+  thumbs.forEach(item => item.classList.remove("active"));
+
+  thumb.classList.add("active");
+}
+
+thumbs.forEach(thumb => {
+
+  thumb.addEventListener("click", function() {
+
+    selectImage(thumb);
+
+    // Zoom the selected thumbnail
+    openZoom(thumb.querySelector("img").src);
+
+  });
+
+});
+
+document.getElementById("next").addEventListener("click", () => {
+  slider.scrollBy({left:-220,behavior:"smooth"});
+});
+
+document.getElementById("prev").addEventListener("click", () => {
+  slider.scrollBy({left:220,behavior:"smooth"});
+});
+
+// Hide missing optional photos
+thumbs.forEach(thumb => {
+
+  const img = thumb.querySelector("img");
+
+  img.addEventListener("error", () => {
+    thumb.remove();
+  });
+
+});
+
+// =====================================
+// IMAGE ZOOM
+// =====================================
+
+const zoomBox = document.getElementById("imageZoom");
+const zoomedImage = document.getElementById("zoomedImage");
+
+function getGalleryImages() {
+  return [
+    mainImage,
+    ...document.querySelectorAll(".thumb img")
+  ].filter(img => img.complete && img.naturalWidth > 0);
+}
+
+let zoomIndex = 0;
+
+function openZoom(src) {
+
+  const images = getGalleryImages();
+
+  zoomIndex = Math.max(
+    0,
+    images.findIndex(img => img.src === src)
+  );
+
+  zoomedImage.src = src;
+
+  zoomBox.classList.add("active");
+
+  document.body.style.overflow = "hidden";
+}
+
+function changeZoom(direction) {
+
+  const images = getGalleryImages();
+
+  if (!images.length) return;
+
+  zoomIndex =
+    (zoomIndex + direction + images.length) % images.length;
+
+  zoomedImage.src = images[zoomIndex].src;
+}
+
+function closeZoom() {
+
+  zoomBox.classList.remove("active");
+
+  zoomedImage.src = "";
+
+  document.body.style.overflow = "";
+}
+
+document.getElementById("mainPhoto").addEventListener("click", () => {
+  openZoom(mainImage.src);
+});
+
+document.getElementById("closeZoom").addEventListener("click", closeZoom);
+
+document.getElementById("zoomPrev").addEventListener("click", () => {
+  changeZoom(1);
+});
+
+document.getElementById("zoomNext").addEventListener("click", () => {
+  changeZoom(-1);
+});
+
+zoomBox.addEventListener("click", event => {
+  if (event.target === zoomBox) closeZoom();
+});
+
+document.addEventListener("keydown", event => {
+
+  if (!zoomBox.classList.contains("active")) return;
+
+  if (event.key === "Escape") closeZoom();
+
+  if (event.key === "ArrowRight") changeZoom(1);
+
+  if (event.key === "ArrowLeft") changeZoom(-1);
+
+});
+
+// =====================================
+// ORDER FORM - GOOGLE SHEETS
+// =====================================
 
 const form = document.getElementById("orderForm");
+const submitBtn = document.getElementById("submitBtn");
+const result = document.getElementById("result");
 
 form.addEventListener("submit", async function(event) {
+
   event.preventDefault();
 
-  const button = form.querySelector('button[type="submit"]');
-
   const data = {
+
     nom: document.getElementById("name").value.trim(),
+
     telephone: document.getElementById("phone").value.trim(),
+
     ville: document.getElementById("city").value.trim(),
+
     adresse: document.getElementById("address").value.trim(),
-    produit: "قميص نوم أحمر بالدانتيل",
-    quantite: 1,
-    prix: 170,
+
+    produit: PRODUCT_NAME,
+
+    quantite: Number(document.getElementById("quantity").value),
+
+    prix: PRODUCT_PRICE,
+
     note: document.getElementById("note").value.trim()
+
   };
 
-  if (!data.nom || !data.telephone ||
-      !data.ville || !data.adresse) {
-    alert("المرجو ملء جميع المعلومات المطلوبة");
+  if (
+    !data.nom ||
+    !data.telephone ||
+    !data.ville ||
+    !data.adresse ||
+    !Number.isInteger(data.quantite) ||
+    data.quantite < 1
+  ) {
+
+    alert("المرجو ملء جميع المعلومات بشكل صحيح.");
+
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "جاري إرسال الطلب...";
+  submitBtn.disabled = true;
+
+  submitBtn.textContent = "جاري إرسال الطلب...";
+
+  result.className = "";
+  result.style.display = "none";
 
   try {
+
     await fetch(SCRIPT_URL, {
+
       method: "POST",
+
       mode: "no-cors",
+
       headers: {
         "Content-Type": "text/plain;charset=utf-8"
       },
+
       body: JSON.stringify(data)
+
     });
 
-    alert("شكراً لك! تم إرسال طلبك. سنتواصل معك لتأكيد الطلب.");
+    result.className = "success";
+
+    result.textContent =
+      "تم إرسال طلبك. سنتواصل معكِ لتأكيد المعلومات. شكراً لثقتكِ بنا!";
 
     form.reset();
 
-  } catch (error) {
-    alert("تعذر إرسال الطلب. المرجو المحاولة مرة أخرى.");
-    console.error(error);
+    document.getElementById("quantity").value = 1;
+
+  } catch(error) {
+
+    console.error("Erreur:",error);
+
+    result.className = "error";
+
+    result.textContent =
+      "تعذر إرسال الطلب. المرجو المحاولة مرة أخرى.";
 
   } finally {
-    button.disabled = false;
-    button.textContent = "إرسال الطلب";
+
+    submitBtn.disabled = false;
+
+    submitBtn.textContent = "تأكيد وإرسال الطلب";
+
   }
+
 });
+
 </script>
 
 </body>
