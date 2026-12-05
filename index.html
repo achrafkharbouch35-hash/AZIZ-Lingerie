@@ -19,8 +19,10 @@
   --text:#382536;
   --muted:#887987;
   --white:#fff;
+  --dark:#743b70;
   --shadow:0 12px 35px rgba(120,40,85,.12);
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Cairo',sans-serif;color:var(--text);background:#fff}
@@ -189,7 +191,10 @@ textarea{grid-column:1/-1;min-height:90px;resize:vertical}
 form button{grid-column:1/-1}
 form button:disabled{opacity:.65;cursor:wait}
 .form-note{text-align:center;color:var(--muted);font-size:12px;margin-top:15px}
-#result{display:none;text-align:center;padding:16px;margin-top:16px;border-radius:12px;line-height:1.9}
+#result{
+  display:none;text-align:center;padding:16px;
+  margin-top:16px;border-radius:12px;line-height:1.9
+}
 #result.success{display:block;background:#e8f8ee;color:#18743b}
 #result.error{display:block;background:#fff0f0;color:#b42318}
 
@@ -215,6 +220,7 @@ form button:disabled{opacity:.65;cursor:wait}
 
 /* FOOTER */
 footer{text-align:center;background:var(--dark);color:white;padding:25px;font-size:13px}
+
 @keyframes fadeIn{
   from{opacity:0;transform:translateY(20px)}
   to{opacity:1;transform:translateY(0)}
@@ -271,7 +277,6 @@ footer{text-align:center;background:var(--dark);color:white;padding:25px;font-si
   <p>أناقة وجودة وراحة في كل التفاصيل</p>
 </section>
 
-<!-- الصور أولاً -->
 <section class="gallery">
   <div class="gallery-main" id="mainPhoto">
     <img id="mainImage" src="kk.jpeg" alt="قميص نوم أحمر بالدانتيل">
@@ -294,7 +299,6 @@ footer{text-align:center;background:var(--dark);color:white;padding:25px;font-si
   </div>
 </section>
 
-<!-- معلومات المنتج -->
 <section class="product">
   <div class="product-info">
     <h2>قميص نوم أحمر بالدانتيل</h2>
@@ -332,7 +336,6 @@ footer{text-align:center;background:var(--dark);color:white;padding:25px;font-si
   </div>
 </section>
 
-<!-- وصف المنتج بالدارجة -->
 <section class="why-section" dir="rtl">
   <div class="why-container">
     <span class="why-label">♡ ROSE ELEGANCE ♡</span>
@@ -341,19 +344,19 @@ footer{text-align:center;background:var(--dark);color:white;padding:25px;font-si
 
     <p class="why-intro">
       حيت كل امرأة كتستاهل تحس براسها زوينة ومتألقة.
-      تصميم أنثوي ورومانسي، بثوب دانتيل ناعم وخفيف على البشرة،
-      كيجمع بين الراحة والجاذبية وكيزيدك ثقة فراسك.
+      تصميم أنيق، بثوب دانتيل ناعم وخفيف على البشرة،
+      كيجمع بين الراحة والأناقة.
     </p>
 
     <div class="why-features">
       <div class="why-item">🌸 تصميم أنيق وجذاب</div>
       <div class="why-item">🌸 ثوب خفيف وناعم</div>
       <div class="why-item">🌸 قياس موحّد كيناسب أغلب النساء</div>
-      <div class="why-item">🌸 لمسة رومانسية للحظاتك الخاصة</div>
+      <div class="why-item">🌸 تصميم مريح وأنيق</div>
     </div>
 
     <div class="why-ending">
-      دللي راسك وزيدي لمسة من الأنوثة والأناقة لإطلالتك! ❤️
+      دللي راسك وزيدي لمسة من الأناقة لإطلالتك! ❤️
     </div>
 
     <a href="#commande" class="why-button">
@@ -362,7 +365,6 @@ footer{text-align:center;background:var(--dark);color:white;padding:25px;font-si
   </div>
 </section>
 
-<!-- الخدمات -->
 <section class="benefits">
   <h2>خدماتنا من أجلكِ</h2>
 
@@ -387,7 +389,6 @@ footer{text-align:center;background:var(--dark);color:white;padding:25px;font-si
   </div>
 </section>
 
-<!-- استمارة الطلب -->
 <section class="order-section" id="commande">
   <div class="order-box">
     <div class="order-heading">
@@ -424,7 +425,6 @@ footer{text-align:center;background:var(--dark);color:white;padding:25px;font-si
   © 2026 ROSE ELEGANCE — جميع الحقوق محفوظة
 </footer>
 
-<!-- نافذة تكبير الصور -->
 <div class="image-zoom" id="imageZoom">
   <button class="close-zoom" id="closeZoom" type="button" aria-label="إغلاق">×</button>
   <button class="zoom-arrow zoom-prev" id="zoomPrev" type="button" aria-label="السابق">‹</button>
@@ -433,18 +433,14 @@ footer{text-align:center;background:var(--dark);color:white;padding:25px;font-si
 </div>
 
 <script>
-// ==================================
 // GOOGLE SHEETS
-// ==================================
 
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5fFUGJvhrRDeKckZdY89brvdGTVhohwrrUvArxYMXwWAYmF-cvSfXZvJuaTDw0ru7iA/exec";
 
 const PRODUCT_NAME = "قميص نوم أحمر بالدانتيل";
 const PRODUCT_PRICE = 149;
 
-// ==================================
 // GALLERY
-// ==================================
 
 const slider = document.getElementById("slider");
 const mainImage = document.getElementById("mainImage");
@@ -452,6 +448,7 @@ const thumbs = [...document.querySelectorAll(".thumb")];
 
 function selectImage(thumb) {
   const img = thumb.querySelector("img");
+
   mainImage.src = img.src;
   mainImage.alt = img.alt;
 
@@ -464,10 +461,11 @@ thumbs.forEach(thumb => {
 
   img.addEventListener("error", () => {
     thumb.remove();
-  });
 
-  img.addEventListener("load", () => {
-    thumb.style.display = "";
+    if (mainImage.src === img.src) {
+      const first = document.querySelector(".thumb img");
+      if (first) mainImage.src = first.src;
+    }
   });
 
   thumb.addEventListener("click", () => {
@@ -484,20 +482,14 @@ document.getElementById("prev").addEventListener("click", () => {
   slider.scrollBy({left:210,behavior:"smooth"});
 });
 
-// ==================================
 // IMAGE ZOOM
-// ==================================
 
 const zoomBox = document.getElementById("imageZoom");
 const zoomedImage = document.getElementById("zoomedImage");
 
 function getGalleryImages() {
-  const all = [
-    mainImage,
-    ...document.querySelectorAll(".thumb img")
-  ];
-
-  return [...new Set(all)].filter(img => img.src && img.naturalWidth > 0);
+  return [...document.querySelectorAll(".thumb img")]
+    .filter(img => img.complete && img.naturalWidth > 0);
 }
 
 let zoomIndex = 0;
@@ -506,6 +498,7 @@ function openZoom(src) {
   const images = getGalleryImages();
 
   zoomIndex = images.findIndex(img => img.src === src);
+
   if (zoomIndex < 0) zoomIndex = 0;
 
   zoomedImage.src = src;
@@ -515,9 +508,11 @@ function openZoom(src) {
 
 function changeZoom(direction) {
   const images = getGalleryImages();
+
   if (!images.length) return;
 
   zoomIndex = (zoomIndex + direction + images.length) % images.length;
+
   zoomedImage.src = images[zoomIndex].src;
 }
 
@@ -532,7 +527,9 @@ document.getElementById("mainPhoto").addEventListener("click", () => {
 });
 
 document.getElementById("closeZoom").addEventListener("click", closeZoom);
+
 document.getElementById("zoomPrev").addEventListener("click", () => changeZoom(-1));
+
 document.getElementById("zoomNext").addEventListener("click", () => changeZoom(1));
 
 zoomBox.addEventListener("click", event => {
@@ -547,9 +544,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "ArrowLeft") changeZoom(-1);
 });
 
-// ==================================
 // ORDER FORM
-// ==================================
 
 const form = document.getElementById("orderForm");
 const submitBtn = document.getElementById("submitBtn");
@@ -572,9 +567,13 @@ form.addEventListener("submit", async event => {
   };
 
   if (
-    !data.nom || !data.telephone || !data.ville ||
-    !data.adresse || !Number.isInteger(quantity) ||
-    quantity < 1 || quantity > 20
+    !data.nom ||
+    !data.telephone ||
+    !data.ville ||
+    !data.adresse ||
+    !Number.isInteger(quantity) ||
+    quantity < 1 ||
+    quantity > 20
   ) {
     result.className = "error";
     result.textContent = "المرجو التأكد من جميع المعلومات والكمية.";
@@ -583,12 +582,11 @@ form.addEventListener("submit", async event => {
 
   submitBtn.disabled = true;
   submitBtn.textContent = "جاري إرسال الطلب...";
+
   result.className = "";
   result.style.display = "none";
 
   try {
-    // no-cors يمنع قراءة جواب Google Apps Script،
-    // لذلك لا يمكن للمتصفح التحقق من التسجيل الفعلي.
     await fetch(SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
@@ -599,17 +597,23 @@ form.addEventListener("submit", async event => {
     });
 
     result.className = "success";
-result.textContent =
-  "✅ تم إرسال طلبك بنجاح! سيتواصل معكِ صاحب المتجر قريباً لتأكيد طلبكِ ومعلومات التوصيل. شكراً لثقتكِ بـ ROSE ELEGANCE ❤️";
+
+    result.textContent =
+      "✅ تم إرسال طلبك! سيتواصل معكِ صاحب المتجر قريباً لتأكيد طلبكِ ومعلومات التوصيل. شكراً لثقتكِ بـ ROSE ELEGANCE ❤️";
+
     form.reset();
     document.getElementById("quantity").value = 1;
 
-    result.scrollIntoView({behavior:"smooth",block:"nearest"});
+    result.scrollIntoView({
+      behavior:"smooth",
+      block:"nearest"
+    });
 
   } catch(error) {
-    console.error(error);
+    console.error("Erreur:", error);
 
     result.className = "error";
+
     result.textContent =
       "تعذر إرسال الطلب. المرجو التحقق من الاتصال بالإنترنت والمحاولة مرة أخرى.";
 
