@@ -702,180 +702,58 @@ footer {
 </div>
 
 <script>
-
-// =================================
-// GOOGLE SHEETS
-// =================================
-
-const GOOGLE_SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbw5fFUGJvhrRDeKckZdY89brvdGTVhohwrrUvArxYMXwWAYmF-cvSfXZvJuaTDw0ru7iA/exec";
-
-const PRODUCT_NAME = "قميص نوم أحمر بالدانتيل";
-const PRODUCT_PRICE = 170;
-
-// =================================
-// SLIDER
-// =================================
-
-const slider = document.getElementById("slider");
-const thumbs = [...document.querySelectorAll(".thumb")];
-const mainImage = document.getElementById("mainImage");
-
-function selectImage(thumb) {
-  const img = thumb.querySelector("img");
-
-  mainImage.src = img.src;
-  mainImage.alt = img.alt;
-
-  thumbs.forEach(t => t.classList.remove("active"));
-  thumb.classList.add("active");
-}
-
-thumbs.forEach(thumb => {
-  thumb.addEventListener("click", () => {
-    selectImage(thumb);
-  });
-});
-
-document.getElementById("next").addEventListener("click", () => {
-  slider.scrollBy({left: -220, behavior:"smooth"});
-});
-
-document.getElementById("prev").addEventListener("click", () => {
-  slider.scrollBy({left: 220, behavior:"smooth"});
-});
-
-// Hide images that do not exist
-document.querySelectorAll(".thumb img").forEach(img => {
-  img.addEventListener("error", () => {
-    img.closest(".thumb").remove();
-  });
-});
-
-// =================================
-// ZOOM
-// =================================
-
-const zoom = document.getElementById("zoom");
-const zoomImage = document.getElementById("zoomImage");
-
-function openZoom(src) {
-  zoomImage.src = src;
-  zoom.classList.add("show");
-  document.body.style.overflow = "hidden";
-}
-
-function closeZoom() {
-  zoom.classList.remove("show");
-  document.body.style.overflow = "";
-}
-
-document.getElementById("mainPhoto").addEventListener("click", () => {
-  openZoom(mainImage.src);
-});
-
-document.getElementById("mainPhoto").addEventListener("keydown", e => {
-  if (e.key === "Enter" || e.key === " ") {
-    e.preventDefault();
-    openZoom(mainImage.src);
-  }
-});
-
-thumbs.forEach(thumb => {
-  thumb.addEventListener("dblclick", () => {
-    openZoom(thumb.querySelector("img").src);
-  });
-});
-
-document.getElementById("closeZoom").addEventListener("click", closeZoom);
-
-zoom.addEventListener("click", e => {
-  if (e.target === zoom) closeZoom();
-});
-
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeZoom();
-});
-
-// =================================
-// ORDER FORM - GOOGLE SHEETS
-// =================================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5fFUGJvhrRDeKckZdY89brvdGTVhohwrrUvArxYMXwWAYmF-cvSfXZvJuaTDw0ru7iA/exec";
 
 const form = document.getElementById("orderForm");
-const submitBtn = document.getElementById("submitBtn");
-const result = document.getElementById("result");
 
 form.addEventListener("submit", async function(event) {
-
   event.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const city = document.getElementById("city").value.trim();
-  const address = document.getElementById("address").value.trim();
-  const note = document.getElementById("note").value.trim();
-  const quantity = Number(document.getElementById("quantity").value);
+  const button = form.querySelector('button[type="submit"]');
 
-  if (!name || !phone || !city || !address || quantity < 1) {
-    alert("المرجو ملء جميع المعلومات بشكل صحيح.");
+  const data = {
+    nom: document.getElementById("name").value.trim(),
+    telephone: document.getElementById("phone").value.trim(),
+    ville: document.getElementById("city").value.trim(),
+    adresse: document.getElementById("address").value.trim(),
+    produit: "قميص نوم أحمر بالدانتيل",
+    quantite: 1,
+    prix: 170,
+    note: document.getElementById("note").value.trim()
+  };
+
+  if (!data.nom || !data.telephone ||
+      !data.ville || !data.adresse) {
+    alert("المرجو ملء جميع المعلومات المطلوبة");
     return;
   }
 
-  const order = {
-    nom: name,
-    telephone: phone,
-    ville: city,
-    adresse: address,
-    produit: PRODUCT_NAME,
-    quantite: quantity,
-    prix: PRODUCT_PRICE,
-    note: note
-  };
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = "جاري إرسال الطلب...";
-
-  result.className = "";
-  result.style.display = "none";
+  button.disabled = true;
+  button.textContent = "جاري إرسال الطلب...";
 
   try {
-
-    // Send order to Google Sheets
-    await fetch(GOOGLE_SCRIPT_URL, {
+    await fetch(SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
       headers: {
         "Content-Type": "text/plain;charset=utf-8"
       },
-      body: JSON.stringify(order)
+      body: JSON.stringify(data)
     });
 
-    // no-cors means the browser cannot verify
-    // whether Google Sheets actually saved the order.
-    result.className = "success";
-    result.textContent =
-      "تم إرسال الطلب. سنتواصل معكِ لتأكيد المعلومات. شكراً لثقتكِ بنا!";
+    alert("شكراً لك! تم إرسال طلبك. سنتواصل معك لتأكيد الطلب.");
 
     form.reset();
-    document.getElementById("quantity").value = 1;
 
-  } catch(error) {
-
-    console.error("Google Sheets error:", error);
-
-    result.className = "error";
-    result.textContent =
-      "تعذر إرسال الطلب. المرجو المحاولة مرة أخرى.";
+  } catch (error) {
+    alert("تعذر إرسال الطلب. المرجو المحاولة مرة أخرى.");
+    console.error(error);
 
   } finally {
-
-    submitBtn.disabled = false;
-    submitBtn.textContent = "تأكيد وإرسال الطلب";
-
+    button.disabled = false;
+    button.textContent = "إرسال الطلب";
   }
-
 });
-
 </script>
 
 </body>
