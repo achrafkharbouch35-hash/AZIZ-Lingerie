@@ -191,12 +191,27 @@ textarea{grid-column:1/-1;min-height:90px;resize:vertical}
 form button{grid-column:1/-1}
 form button:disabled{opacity:.65;cursor:wait}
 .form-note{text-align:center;color:var(--muted);font-size:12px;margin-top:15px}
-#result{
-  display:none;text-align:center;padding:16px;
-  margin-top:16px;border-radius:12px;line-height:1.9
+#result {
+  display: none;
+  text-align: center;
+  padding: 16px;
+  margin-top: 16px;
+  border-radius: 12px;
+  line-height: 1.9;
+  font-weight: 700;
 }
-#result.success{display:block;background:#e8f8ee;color:#18743b}
-#result.error{display:block;background:#fff0f0;color:#b42318}
+
+#result.success {
+  display: block !important;
+  background: #e8f8ee;
+  color: #18743b;
+}
+
+#result.error {
+  display: block !important;
+  background: #fff0f0;
+  color: #b42318;
+}
 
 /* ZOOM */
 .image-zoom{
@@ -584,7 +599,8 @@ form.addEventListener("submit", async event => {
   submitBtn.textContent = "جاري إرسال الطلب...";
 
   result.className = "";
-  result.style.display = "none";
+  result.style.displayresult.className = "";
+result.style.display = "none"; = "none";
 
   try {
     await fetch(SCRIPT_URL, {
@@ -596,23 +612,34 @@ form.addEventListener("submit", async event => {
       body: JSON.stringify(data)
     });
 
-    result.className = "success";
+    result.style.display = "block";
+result.className = "success";
 
-    result.textContent =
-      "✅ تم إرسال طلبك! سيتواصل معكِ صاحب المتجر قريباً لتأكيد طلبكِ ومعلومات التوصيل. شكراً لثقتكِ بـ ROSE ELEGANCE ❤️";
+result.innerHTML = `
+  <div style="font-size:30px;margin-bottom:8px;">✅</div>
+  <div style="font-size:18px;font-weight:900;">
+    تم إرسال طلبك بنجاح!
+  </div>
+  <div style="margin-top:8px;">
+    سيتواصل معكِ صاحب المتجر قريباً لتأكيد طلبكِ ومعلومات التوصيل.
+  </div>
+  <div style="margin-top:8px;">
+    شكراً لثقتكِ بـ ROSE ELEGANCE ❤️
+  </div>
+`;
 
-    form.reset();
-    document.getElementById("quantity").value = 1;
+form.reset();
+document.getElementById("quantity").value = 1;
 
-    result.scrollIntoView({
-      behavior:"smooth",
-      block:"nearest"
-    });
-
+result.scrollIntoView({
+  behavior: "smooth",
+  block: "center"
+});
   } catch(error) {
     console.error("Erreur:", error);
 
     result.className = "error";
+    result.style.display = "block";
 
     result.textContent =
       "تعذر إرسال الطلب. المرجو التحقق من الاتصال بالإنترنت والمحاولة مرة أخرى.";
